@@ -3,10 +3,11 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 // === Typing Effect ===
 const textElement = document.getElementById('typing-text');
 const phrases = [
-  "I write Code & Compose Music. 🎵",
-  "I build Games with Unity & Logic. 🎮",
-  "I draw Dreams with Clip Studio Paint. 🎨",
-  "I study Information Technology. 📚"
+  "I install & troubleshoot computers. 🖥️",
+  "I fix printers & internet problems. 🖨️",
+  "I build websites with PHP & Laravel. 🌐",
+  "I learn by myself & solve problems. 💡",
+  "I also draw & make games. 🎨"
 ];
 let pIndex = 0;
 let cIndex = 0;
@@ -213,37 +214,8 @@ document.querySelectorAll('.glass-card').forEach(card => {
   });
 });
 
-// === Contribution Graph Generator (Blue & Pink) ===
-// ใช้ seed คงที่ เพื่อให้กราฟหน้าตาเหมือนเดิมทุกครั้งที่โหลด (เป็น Mockup)
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
+// === Footer year ===
 document.addEventListener('DOMContentLoaded', () => {
-  const grid = document.getElementById('graph-grid');
-  if (grid) {
-    const rand = mulberry32(2548);
-    for (let i = 0; i < 364; i++) {
-      const pixel = document.createElement('div');
-      const r = rand();
-      let cls = 'pixel';
-
-      // Logic for colors similar to GitHub contribution but with Neon theme
-      if (r > 0.90) cls += ' pink-glow';        // Bright Pink
-      else if (r > 0.80) cls += ' blue-glow';   // Bright Blue
-      else if (r > 0.70) cls += ' med-pink';
-      else if (r > 0.55) cls += ' med-blue';
-
-      pixel.className = cls;
-      grid.appendChild(pixel);
-    }
-  }
-
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 });
